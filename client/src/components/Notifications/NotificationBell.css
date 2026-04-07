@@ -1,0 +1,128 @@
+.bellWrap {
+  position: relative;
+}
+
+.bellBtn {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  transition: var(--transition);
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bellIcon svg {
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+body[data-theme='dark'] .bellBtn {
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.bellBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.bellBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--danger);
+  color: white;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  padding: 0 6px;
+  border: 2px solid var(--surface-light);
+}
+
+body[data-theme='dark'] .bellBadge {
+  border-color: var(--surface-dark);
+}
+
+.bellDropdown {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 360px;
+  overflow: hidden;
+}
+
+.bellTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+body[data-theme='dark'] .bellTop {
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.bellTitle {
+  font-weight: 800;
+}
+
+.markAll {
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.bellList {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.bellItem {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+body[data-theme='dark'] .bellItem {
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.bellItem:hover {
+  background: rgba(79, 70, 229, 0.06);
+}
+
+.bellItem.unread {
+  background: rgba(6, 182, 212, 0.07);
+}
+
+.bellMsg {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.bellMeta {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.empty {
+  padding: 16px;
+  opacity: 0.75;
+}
+
+@media (max-width: 768px) {
+  .bellDropdown {
+    width: 320px;
+  }
+}

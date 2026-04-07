@@ -1,0 +1,102 @@
+.authCard {
+  width: 100%;
+  max-width: 520px;
+  padding: var(--space-8);
+  background: var(--surface-light);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.authCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.03), transparent);
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.authCard:hover::before {
+  left: 100%;
+}
+
+.authTitle {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  padding: 4px 16px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.authSubtitle {
+  opacity: 0.8;
+  margin-bottom: var(--space-5);
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.register {
+  opacity: 0.8;
+  margin-bottom: var(--space-5);
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  position: relative;
+}
+
+.field span {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.err {
+  font-size: 0.875rem;
+  color: var(--danger);
+  font-weight: 600;
+  padding: 8px 12px;
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--danger);
+  margin-top: var(--space-3);
+}
+
+.authFoot {
+  margin-top: var(--space-5);
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.authFoot a {
+  color: var(--primary);
+  font-weight: 800;
+}

@@ -1,0 +1,118 @@
+.dash {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+.dashTop {
+  padding: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.dashTitle {
+  opacity: 0.9;
+  margin-bottom: var(--space-6);
+  color: rgba(18, 19, 28, 0.8);
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.dashSub {
+  opacity: 0.8;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.mainText{
+  opacity: 0.9;
+  margin-bottom: var(--space-6);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.dashActions {
+  display: flex;
+  gap: 12px;
+}
+
+.dashGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.dashCard {
+  padding: var(--space-6);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.dashCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.05), transparent);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.dashCard:hover::before {
+  left: 100%;
+}
+
+.dashCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.15);
+}
+
+.dashCardTitle {
+  font-weight: 900;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashCardTitle::after {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.dashCardBody {
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .dashTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashGrid {
+    grid-template-columns: 1fr;
+  }
+}

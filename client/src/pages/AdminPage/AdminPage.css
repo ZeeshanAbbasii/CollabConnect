@@ -1,0 +1,140 @@
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.adminTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.adminTitle {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.adminSub {
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.adminSearch {
+  display: grid;
+  grid-template-columns: 260px auto;
+  gap: 10px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  padding: 14px;
+  text-align: center;
+}
+
+.statIcon {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.statValue {
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.statLabel {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.users {
+  padding: 14px;
+}
+
+.usersTitle {
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.tableWrap {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+}
+
+body[data-theme='dark'] .table th,
+body[data-theme='dark'] .table td {
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.table tr.even {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+body[data-theme='dark'] .table tr.even {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.tAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(79, 70, 229, 0.12);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.mini {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.mini:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.mini.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adminTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adminSearch {
+    grid-template-columns: 1fr auto;
+  }
+}

@@ -1,0 +1,128 @@
+.navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  opacity: 0.9;
+  margin-bottom: var(--space-6);
+  color: rgba(18, 19, 28, 0.8);
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-align: left;
+
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.navbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  color: inherit;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.navBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+}
+
+.navBtn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.navBtn.danger:hover {
+  background: var(--danger);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+.profileMini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.profileMini:hover {
+  background: rgba(79, 70, 229, 0.08);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.miniAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+}
+
+.navbarAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.miniName {
+  font-weight: 600;
+  opacity: 0.95;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 var(--space-4);
+  }
+  
+  .brand {
+    font-size: 1.1rem;
+    padding: 3px 8px;
+  }
+  
+  .miniName {
+    display: none;
+  }
+  
+  .navBtn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}

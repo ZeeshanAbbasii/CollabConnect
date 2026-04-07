@@ -1,0 +1,197 @@
+.chatWindow {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  height: calc(100vh - 64px - 48px);
+}
+
+.chatTop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.groupManageBtn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.groupManageBtn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.groupManageBtn:hover::before {
+  left: 100%;
+}
+
+.groupManageBtn:hover {
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.chatTitle {
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.chatHint {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.chatMessages {
+  padding: 20px;
+  overflow: auto;
+  scroll-behavior: smooth;
+  max-height: calc(100vh - 200px);
+}
+
+.typing {
+  padding: 0 14px 10px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.typing.spacer {
+  height: 22px;
+}
+
+.chatComposer {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+body[data-theme='dark'] .chatComposer {
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.composer {
+  resize: none;
+}
+
+@media (max-width: 768px) {
+  .chatWindow {
+    height: auto;
+    min-height: calc(100vh - 64px - 24px);
+  }
+}
+
+/* Search Styles */
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.searchInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.searchInput::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.clearSearchBtn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.clearSearchBtn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.noSearchResults {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Button Loading States */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnSpinner {
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-top: 1px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}

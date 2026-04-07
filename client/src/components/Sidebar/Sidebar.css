@@ -1,0 +1,162 @@
+.sidebar {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  border-right: 1px solid var(--border);
+  background: var(--surface-light);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme='dark'] .sidebar {
+  background: var(--surface-dark);
+  border-color: rgba(226, 232, 240, 0.14);
+}
+
+.sidebarHeader {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebarMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 0 16px;
+}
+
+.sidebarAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  font-weight: 900;
+  color: white;
+  font-size: 18px;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+.sidebarAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+body[data-theme='dark'] .sidebarAvatar {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+.sidebarName {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.sidebarRole {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(79, 70, 229, 0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-top: 4px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3) 0;
+}
+
+.navItem {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.navItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.navItem:hover::before {
+  left: 100%;
+}
+
+.navItem:hover {
+  background: rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.2);
+  color: var(--primary);
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+}
+
+.navItem.active {
+  background: rgba(79, 70, 229, 0.15);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+}
+
+.navItem.active::before {
+  left: 100%;
+}
+
+/* Ensure Documents button specifically gets purple color */
+.navItem[href*="/documents"]:hover,
+.navItem[href*="/documents"].active {
+  background: rgba(79, 70, 229, 0.12) !important;
+  border-color: rgba(79, 70, 229, 0.25) !important;
+  color: var(--primary) !important;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.sidebarHint {
+  padding: 12px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}
